@@ -1,7 +1,7 @@
 # search-engine
 my local search engine
 # TF-IDF Search Engine
-#### Video Demo: <URL HERE>
+#### Video Demo: <https://youtu.be/wo3GQ9g37p8?si=3KSa8f1nYf3-HleG>
 #### Description:
 
 The TF-IDF Search Engine is a modular, command-line tool written in Python that searches across local text, code, and PDF files and ranks the results by relevance using **Term Frequency–Inverse Document Frequency (TF-IDF)** scoring. Unlike a basic "Ctrl+F" search that only checks whether a word appears in a file, this engine evaluates how important each query term is relative to the length of a document and how rare that word is across the entire collection of files.
