@@ -73,5 +73,7 @@ def search_index(query, index):
                 tf = count / doc_length if doc_length > 0 else 0
                 scores[document] = scores.get(document, 0) + (tf * idf)
 
+    return sorted(scores.items(), key=lambda item: item[1], reverse=True)
+
 
         
