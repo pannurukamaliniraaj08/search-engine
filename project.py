@@ -1,4 +1,4 @@
-import re
+import re, math
 from pathlib import Path
 from pypdf import PdfReader
 
@@ -31,9 +31,10 @@ def load_documents(path):
 
             full_text = "\n".join(pages_text)
             info[str(item)] = full_text
-    # returns a document
+    # returns documents
     return info
 
+# load documents is passed into this function
 def build_index(documents):
     index = {
                 "total_docs" : 0,
@@ -56,6 +57,21 @@ def build_index(documents):
     index["total_docs"] += count
     return index
         
-                
+
+def search_index(query, index):
+    words = tokenizer(query) #words is list of words from the query
+    total_docs = index["total_docs"]
+    scores = {}
+
+    for word in words:
+        if word in index["inverted"]:
+            docs_with_word = len(index["inverted"][word])
+            idf = math.log(total_docs / docs_with_word)
+
+            for document, count in index["inverted"][word].items():
+                doc_length = index["doc_lengths"][document]
+                tf = count / doc_length if doc_length > 0 else 0
+                scores[document] = scores.get(document, 0) + (tf * idf)
+
 
         
