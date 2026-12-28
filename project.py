@@ -1,5 +1,6 @@
 import re
 from pathlib import Path
+from pypdf import PdfReader
 
 STOPWORDS = {"a", "an", "the", "and", "or", "in", "on", "at", "to", "for", "of", "is", "are", "was", "this", "that"}
 def tokenizer(s):
@@ -10,7 +11,7 @@ def tokenizer(s):
     return words
 
 
-ACCFORMATS = {".pdf", ".txt", ".md", ".py", ".rst", ".csv", ".tsv", ".log", ".js", ".ts", ".html", ".css", ".sql", ".sh",
+ACCFORMATS = {".txt", ".md", ".py", ".rst", ".csv", ".tsv", ".log", ".js", ".ts", ".html", ".css", ".sql", ".sh",
               ".json", ".xml", ".yaml", ".yml", ".toml", ".ini", ".cfg"}
 def load_documents(path):
     info = {}
@@ -20,4 +21,14 @@ def load_documents(path):
             if item.is_file():
                 content = item.read_text(encoding="utf-8")
                 info[str(item)] = content
+        elif item.suffix.lower() == ".pdf":
+            reader = PdfReader("sample.pdf")
+            pages_text = []
+            for page in reader.pages:
+                text = page.extract_text()
+                if text:
+                    pages_text.append(text)
+
+            full_text = "\n".join(pages_text)
+            info[str(item)] = full_text
     return info
