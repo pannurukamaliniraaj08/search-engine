@@ -1,6 +1,7 @@
-import re, math
+import re, math, argparse,sys
 from pathlib import Path
 from pypdf import PdfReader
+from tabulate import tabulate
 
 STOPWORDS = {"a", "an", "the", "and", "or", "in", "on", "at", "to", "for", "of", "is", "are", "was", "this", "that"}
 def tokenizer(s):
@@ -75,5 +76,21 @@ def search_index(query, index):
 
     return sorted(scores.items(), key=lambda item: item[1], reverse=True)
 
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--find", nargs="+", default=None, help="Words you want to search")
+    args = parser.parse_args()
 
+    if args.find == None:
+        sys.exit("Usage: python project.py --find <query>")
+    documents = load_documents(".")
+    index = build_index(documents)
+    for word in args.find:
+        results = search_index(word, index)
+        print(f"Results for {word}\n",tabulate(results, headers=["Document", "Score"], tablefmt="grid", floatfmt=".4f"))
+
+
+
+if __name__ == "__main__":
+    main()
         
