@@ -22,7 +22,7 @@ Several design choices came up during development:
 * **In-Memory Inverted Index:** Storing `{word: {doc: count}}` in memory keeps the code clean and avoids setting up a database, which is ideal for small-to-medium folders of notes and code. The trade-off is that pointing it at an entire hard drive would consume more memory and run into restricted OS directories.
 
 ### Development Workflow
-I originally wrote and tested this project locally in **VS Code** to practice a real-world **Git workflow**—creating feature branches, adding a `.gitignore` so virtual environment files (`.venv`) wouldn't be committed, and iterating step by step. Moving the finished code from local VS Code into **cs50.dev** took a bit of extra effort when pasting and syncing files and matching the Codespaces environment, but getting everything running cleanly in both places was a great learning experience.
+I wrote and tested this project locally in **VS Code** to practice a real-world **Git workflow**—creating feature branches, adding a `.gitignore` so virtual environment files (`.venv`) wouldn't be committed, and iterating step by step.
 
 ### Installation & Usage
 Install dependencies:
